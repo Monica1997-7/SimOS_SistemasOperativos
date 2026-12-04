@@ -8,7 +8,8 @@ import simos.almacenamiento.ModuloAlmacenamiento; // Trae el menú de planificac
 // --- CONEXIÓN CON EL MÓDULO 1 (AGREGADO EN ESTA FASE) ---
 // ModuloCPU contiene el menú de planificación de CPU. Al importarlo, el Main puede
 // crear un objeto de ese módulo cuando el usuario elige la opción 1 del menú principal.
-import simos.cpu.ModuloCPU; // Trae la interfaz del menú de planificación de CPU (Módulo 1).
+import simos.cpu.ModuloCPU;
+import simos.memoria.ModuloMemoria; // Trae la interfaz del menú de planificación de CPU (Módulo 1).
 import simos.seguridad.Bitacora; // Trae la clase que guarda el historial de acciones.
 import simos.seguridad.GestorUsuarios; // Trae la clase que administra los usuarios.
 import simos.seguridad.ModuloSeguridad;// Trae la interfaz del menú de seguridad (Módulo 5).
@@ -228,7 +229,7 @@ public final class Main {
                 case "3" -> abrirModulo(usuario, Permiso.MEMORIA,
                         "MÓDULO 3 - MEMORIA",
 
-                        () -> moduloPendiente("Memoria"));
+                        () -> ModuloMemoria.ejecutar(sc));
                 case "4" -> abrirModulo(usuario, Permiso.ALMACENAMIENTO,
                         "MÓDULO 4 - ALMACENAMIENTO",
                         () -> ModuloAlmacenamiento.ejecutar(sc));
