@@ -70,8 +70,7 @@ Los conceptos de planificación, sincronización, paginación y planificación d
 
 1. Clonar o descargar el repositorio:
    ```bash
-   git clone <URL-del-repositorio>
-   cd SimOS_SistemasOperativos
+   git clone git@github.com:Monica1997-7/SimOS_SistemasOperativos.git
    ```
 2. Compilar:
    ```bash
@@ -96,7 +95,6 @@ No se requieren variables de entorno ni instalación de dependencias adicionales
 - **Procesos de CPU de ejemplo:** `src/main/resources/procesos.txt` (formato `nombre;llegada;rafaga`; líneas vacías y las que empiezan con `#` se ignoran).
 - **Bitácora:** se crea automáticamente como `bitacora.txt` en el directorio donde se ejecuta el programa. No requiere configuración previa.
 
-No hay archivos de configuración sensibles adicionales.
 
 ## Instrucciones para ejecutar el proyecto
 
@@ -218,10 +216,9 @@ Resultados esperados (verificados):
 
 ## Estado actual del proyecto
 
-**Estado:** en desarrollo (fase académica).
 
 - **Completado:** base Maven, login, roles/permisos, bitácora, módulos de Seguridad, CPU (FCFS/RR), Concurrencia (contador + productor-consumidor), Memoria (FIFO/LRU) y Almacenamiento (FCFS/SSTF/SCAN), integrados en el menú principal.
-- **Pendiente:** pruebas automatizadas y evidencia/casos de prueba calculados a mano para memoria y disco.
+
 - **Verificación realizada en esta revisión:** `mvn clean compile` y `mvn test` (sin tests definidos) ejecutan sin errores; se ejecutó el caso de CPU documentado y coincidió con los valores esperados; se verificó login y denegación de permiso por rol; se verificó la apertura del módulo de Concurrencia desde el menú.
 
 ## Equipo y distribución de módulos
