@@ -2,7 +2,12 @@
 
 ## Ejecución
 
-Ejecuta el archivo Main.java desde VS Code
+```bash
+mvn -q clean compile
+mvn -q exec:java -Dexec.mainClass=simos.Main
+```
+
+También se puede ejecutar `simos.Main` desde el IDE (VS Code / IntelliJ) con el classpath de Maven, o empaquetar y correr el JAR (`mvn -q clean package` y `java -jar target/simos.jar`).
 
 ## Usuarios iniciales
 
@@ -72,13 +77,29 @@ fecha/hora;usuario;acción;resultado
 - Conclusión esperada: FCFS tiene el menor promedio de espera.
 - También se puede ingresar la misma lista por teclado (opción `1` del módulo).
 
+## Casos de la fase actual (Concurrencia)
+
+### K1 — Contador sin sincronización (condición de carrera)
+
+- Entrada: opción `2` (Concurrencia), opción `1`, hilos `10`, incrementos por hilo `1000`.
+- Esperado (valor objetivo): `10000` incrementos esperados; el resultado obtenido puede ser menor por condición de carrera.
+- Observación: la pérdida de incrementos es no determinista (depende de la planificación). El código no debe sincronizarse para "arreglar" este caso.
+
+### K2 — Contador con sincronización
+
+- Entrada: opción `2`, opción `2`, hilos `10`, incrementos por hilo `1000`.
+- Esperado: resultado obtenido `10000`, incrementos perdidos `0`.
+
+### K3 — Productor–Consumidor
+
+- Entrada: opción `2`, opción `3`, cantidad de elementos `10` (ejemplo).
+- Esperado: buffer de capacidad 5; el productor espera cuando está lleno y el consumidor cuando está vacío; se procesan exactamente los elementos solicitados y la simulación finaliza.
+
 ## Casos previstos para fases posteriores
 
-Estos datos quedan registrados aquí para cuando se implementen los módulos; todavía no
+Estos datos quedan registrados aquí para los módulos integrados; todavía no
 tienen resultados calculados.
 
 - **Memoria:** cadena de 20 referencias con 3 marcos; comparar FIFO y LRU.
 - **Disco:** cabezal inicial 70, cola `{130, 25, 160, 45, 90, 10, 185, 75}`, rango 0–199;
   comparar FCFS, SSTF y SCAN.
-- **Concurrencia:** contador sin sincronización (debe dar menos de 10000) frente a
-  contador con mutex, y productor-consumidor con buffer fijo.
