@@ -21,7 +21,10 @@ public class ContadorCompartido {
         for (int i = 0; i < cantidadHilos; i++) {
             hilos[i] = new Thread(() -> {
                 for (int j = 0; j < incrementosPorHilo; j++) {
-                    contador++;
+                    // Incremento no atómico: la carrera se hace visible al separar lectura y escritura.
+                    int valor = contador;
+                    valor = valor + 1;
+                    contador = valor;
                 }
             });
 

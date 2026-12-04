@@ -48,14 +48,15 @@ public class ModuloConcurrencia {
                     break;
 
                 case 4:
-                    System.out.println("Saliendo del modulo 2...");
+                case 0:
+                    System.out.println("Volviendo al menú principal...");
                     break;
 
                 default:
                     System.out.println("Opcion no valida.");
             }
 
-        } while (opcion != 4);
+        } while (opcion != 4 && opcion != 0);
     }
 
     // Configura y ejecuta la simulacion de productor-consumidor
