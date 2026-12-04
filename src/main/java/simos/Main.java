@@ -8,9 +8,12 @@ import simos.almacenamiento.ModuloAlmacenamiento; // Trae el menú de planificac
 // --- CONEXIÓN CON EL MÓDULO 1 (AGREGADO EN ESTA FASE) ---
 // ModuloCPU contiene el menú de planificación de CPU. Al importarlo, el Main puede
 // crear un objeto de ese módulo cuando el usuario elige la opción 1 del menú principal.
+
+import simos.concurrencia.ModuloConcurrencia;
 import simos.cpu.ModuloCPU;
-import simos.memoria.ModuloMemoria; // Trae la interfaz del menú de planificación de CPU (Módulo 1).
-import simos.seguridad.Bitacora; // Trae la clase que guarda el historial de acciones.
+import simos.memoria.ModuloMemoria;
+import simos.seguridad.Bitacora;
+
 import simos.seguridad.GestorUsuarios; // Trae la clase que administra los usuarios.
 import simos.seguridad.ModuloSeguridad;// Trae la interfaz del menú de seguridad (Módulo 5).
 import simos.seguridad.Permiso; // Trae la lista de permisos (CPU, Memoria, etc.).
@@ -223,13 +226,15 @@ public final class Main {
                 case "1" -> abrirModulo(usuario, Permiso.CPU,
                         "MÓDULO 1 - CPU",
                         () -> new ModuloCPU().ejecutar(sc));
-                case "2" -> abrirModulo(usuario, Permiso.CONCURRENCIA,
-                        "MÓDULO 2 - CONCURRENCIA",
-                        () -> moduloPendiente("Concurrencia"));
-                case "3" -> abrirModulo(usuario, Permiso.MEMORIA,
-                        "MÓDULO 3 - MEMORIA",
 
-                        () -> ModuloMemoria.ejecutar(sc));
+                case "2" -> abrirModulo(usuario, Permiso.CONCURRENCIA,
+                            "MÓDULO 2 - CONCURRENCIA",
+                            () -> ModuloConcurrencia.ejecutar(sc));
+
+                case "3" -> abrirModulo(usuario, Permiso.MEMORIA,
+                    "MÓDULO 3 - MEMORIA",
+                    () -> ModuloMemoria.ejecutar(sc));
+
                 case "4" -> abrirModulo(usuario, Permiso.ALMACENAMIENTO,
                         "MÓDULO 4 - ALMACENAMIENTO",
                         () -> ModuloAlmacenamiento.ejecutar(sc));
@@ -280,21 +285,6 @@ public final class Main {
         // ModuloCPU.
         bitacora.registrar(usuario.getNombre(), "ABRIR " + nombreModulo, true);
         accion.run();
-    }
-
-    /**
-     * Un método temporal para avisar que los módulos 2, 3 y 4 aún no están
-     * programados.
-     *
-     * Recibe: el nombre del módulo que todavía no existe.
-     * Internamente: imprime dos avisos en consola. El Módulo 1 (CPU) ya NO usa este
-     * método: ahora abre directamente ModuloCPU desde el case "1" del menú.
-     * Devuelve: nada.
-     */
-    private void moduloPendiente(String nombre) {
-        System.out.println();
-        System.out.println(nombre + ": módulo aún no implementado.");
-        System.out.println("Se habilitará en una fase posterior del proyecto.");
     }
 
     /**
